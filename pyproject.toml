@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "charter-spec"
+version = "1.1.0"
+description = "Open-source spec + reference verifier for the Reliability Charter v1.1 cryptographic audit framework"
+readme = "README.md"
+authors = [{name = "Roberto Gero", email = "rgero215@gmail.com"}]
+license = {text = "MIT"}
+requires-python = ">=3.10"
+keywords = ["quant", "audit", "compliance", "bitcoin", "opentimestamps", "charter", "alpha"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+    "jsonschema>=4.20",
+    "opentimestamps-client>=0.7",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=4.0"]
+
+[project.scripts]
+charter = "charter_spec.cli:main"
+
+[project.urls]
+Homepage = "https://audit.lifestylealpha.ai"
+Documentation = "https://github.com/lifestyle-alpha/charter/blob/main/packages/charter-spec/README.md"
+Repository = "https://github.com/lifestyle-alpha/charter"
+"Bug Tracker" = "https://github.com/lifestyle-alpha/charter/issues"
+
+[tool.setuptools]
+packages = ["charter_spec"]
